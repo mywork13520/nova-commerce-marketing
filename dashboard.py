@@ -15,7 +15,7 @@ st.set_page_config(page_title="Nova Commerce Dashboard", layout="wide")
 # =========================
 # Load Data
 # =========================
-DEFAULT_URL = "https://docs.google.com/spreadsheets/d/1hF5U5iWzzW3l5HGhmZhEypfaASWCoyDG/export?format=csv"
+DEFAULT_URL = st.secrets["api"]["google_sheet_url"]
 
 @st.cache_data
 def load_default_data():
