@@ -15,11 +15,20 @@ st.set_page_config(page_title="Nova Commerce Dashboard", layout="wide")
 # =========================
 # Load Data
 # =========================
-DEFAULT_URL = st.secrets["api"]["google_sheet_url"]
+try:
+    DEFAULT_URL = st.secrets["api"]["google_sheet_url"]
+except Exception:
+    DEFAULT_URL = None
 
 @st.cache_data
 def load_default_data():
-    return pd.read_csv(DEFAULT_URL)
+    """Live data comes from the configured Google Sheet. When no sheet secret is
+    configured (public demo deployments) fall back to the bundled sample set so
+    every tab and the exports stay usable."""
+    if DEFAULT_URL:
+        return pd.read_csv(DEFAULT_URL)
+    from pathlib import Path
+    return pd.read_csv(Path(__file__).with_name("data") / "nova_marketing_sample.csv")
 
 @st.cache_data
 def load_file(file):
